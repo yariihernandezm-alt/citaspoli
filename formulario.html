@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policlínico La Vega S.A</title>
+    <link rel="icon" type="image/png" href="logo3.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f0f7f9;
+            color: #2D3748;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: #00718A;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .logo { display: flex; align-items: center; }
+        nav .logo img { height: 50px; margin-right: 12px; }
+        nav .logo span { font-size: 20px; font-weight: bold; color: white; letter-spacing: 0.5px; }
+        
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 25px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 600; font-size: 0.95em; transition: 0.3s; }
+        nav ul li a:hover { color: #C89F40; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0, 113, 138, 0.8), rgba(0, 113, 138, 0.8)), url('image1.jpg') center/cover no-repeat;
+            padding: 80px 20px 150px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        /* --- FORM SECTION --- */
+        .form-section {
+            max-width: 700px;
+            margin: -100px auto 60px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            color: #00718A;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: #4A5568; }
+
+        .input-with-icon { position: relative; display: flex; align-items: center; }
+        .input-with-icon i { position: absolute; left: 15px; color: #00718A; font-size: 1.1rem; z-index: 2; }
+
+        input, select, textarea {
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #fcfdfe;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00718A;
+            box-shadow: 0 0 0 3px rgba(0, 113, 138, 0.1);
+        }
+
+        .date-time-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #00718A;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #005a6e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 113, 138, 0.3);
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #718096;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        footer {
+            background-color: #002d37;
+            color: white;
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-item i { font-size: 24px; color: #C89F40; margin-bottom: 15px; display: block; }
+        .footer-item p { font-size: 0.95em; line-height: 1.6; opacity: 0.85; margin: 0; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; font-size: 0.85em; opacity: 0.6; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="logo3.png" alt="Logo Clínica">
+            <span>Policlínico La Vega S.A</span>
+        </div>
+        <ul>
+            <li><a href="index.html#hero">Inicio</a></li>
+            <li><a href="index.html#quienes-somos">Nosotros</a></li>
+            <li><a href="index.html#identidad">Misión</a></li>
+            <li><a href="index.html#servicios">Servicios</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+            <li><a href="formulario.html" style="color: #C89F40;">Citas</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Agendar Cita Médica</h1>
+        <p>Complete el formulario para programar su cita en la especialidad deseada.</p> 
+    </section>
+
+    <section class="form-section">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <div style="display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; border: 1px solid #e2e8f0; border-radius: 50%; color: #00718A; font-size: 24px; background: #f8fafc;">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+        </div>
+
+        <h2>Formulario de Agendamiento</h2>
+        <form id="citaForm" action="exito.html" method="get">
+            
+            <div class="input-group">
+                <label for="nombre">Nombre completo:</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre completo" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="correo">Correo electrónico:</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="telefono">Teléfono de contacto:</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ingrese su número de teléfono" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="especialidad">Área médica o especialidad:</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-stethoscope"></i>
+                    <select id="especialidad" name="especialidad" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="medicina-general">Medicina General</option>
+                        <option value="pediatria">Pediatría</option>
+                        <option value="rayos-x">Rayos X</option>
+                        <option value="laboratorio">Laboratorio Clínico</option>
+                        <option value="cardiologia">Cardiología</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="doctor">Doctor(a) solicitado:</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user-md"></i>
+                    <select id="doctor" name="doctor" required>
+                        <option value="">Seleccione un especialista</option>
+                        <option value="dr-perez">Dr. Juan Pérez</option>
+                        <option value="dra-rodriguez">Dra. María Rodríguez</option>
+                        <option value="dr-martinez">Dr. Carlos Martínez</option>
+                        <option value="dra-espinal">Dra. Ana Espinal</option>
+                        <option value="dr-vasquez">Dr. Luis Vásquez</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="date-time-container">
+                <div class="input-group">
+                    <label for="fecha">Fecha deseada:</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-calendar-day"></i>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="hora">Hora deseada:</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-clock"></i>
+                        <input type="time" id="hora" name="hora" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="mensaje">Comentarios adicionales:</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-comment-medical" style="top: 15px; transform: none;"></i>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escriba cualquier información adicional..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit">
+                <i class="fas fa-calendar-check"></i> Confirmar Cita
+            </button>
+
+            <div class="security-note">
+                <i class="fas fa-user-shield"></i> Su información está protegida y es confidencial.
+            </div>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <p>Av. García Godoy #60, Centro Ciudad<br>La Vega, Rep. Dom.</p>
+            </div>
+            <div class="footer-item">
+                <i class="fa-solid fa-phone"></i>
+                <p>+1 (809) 573-9555<br>Atención Médica 24 Horas</p>
+            </div>
+            <div class="footer-item">
+                <i class="fa-solid fa-envelope"></i>
+                <p>policlinicolavega1@hotmail.com.<br>citas@policlinicolavega.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Policlínico La Vega S.A. | Innovación y Calidad en Salud para tu Familia.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('citaForm').onsubmit = function() {
+            setTimeout(function() {
+                window.location.href = "exito.html";
+            }, 100);
+        };
+    </script>
+
+</body>
+</html>

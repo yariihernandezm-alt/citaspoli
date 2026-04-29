@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cita Agendada | Policlínico La Vega</title>
+    <link rel="icon" type="image/png" href="logo3.png">
+    <style>
+        :root {
+            --primary: #00718A;
+            --primary-dark: #005a6e;
+            --success: #28a745;
+            --bg: #f2f8f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            animation: entrada 0.6s ease-out forwards;
+        }
+
+        @keyframes entrada {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: #e8f5e9;
+            color: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            color: #0f2f4f;
+            font-size: 1.8em;
+            margin: 0 0 10px 0;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.05em;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        /* Botón Principal */
+        .btn-inicio {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        .btn-inicio:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,113,138,0.3);
+        }
+
+        /* Barra de progreso (30 segundos) */
+        .loader-container {
+            width: 100%;
+            height: 6px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loader-bar {
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            animation: carga 30s linear forwards; /* Duración de 30s */
+            transform-origin: left;
+        }
+
+        @keyframes carga {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0); }
+        }
+
+        .timer-text {
+            display: block;
+            margin-top: 10px;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        /* Confeti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: caer 4s linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon-box">✓</div>
+        <h1>¡Cita Confirmada!</h1>
+        <p>Tu cita ha sido agendada con éxito en <strong>Policlínico La Vega S.A.</strong></p>
+        
+        <a href="index.html" class="btn-inicio">Volver al Inicio ahora</a>
+        
+        <div class="loader-container">
+            <div class="loader-bar"></div>
+        </div>
+        <span class="timer-text">Redirigiendo automáticamente en 30 segundos...</span>
+    </div>
+
+    <script>
+        // Redirigir después de 30 segundos (30000 ms)
+        setTimeout(() => {
+            window.location.href = "index.html"; 
+        }, 30000);
+
+        // Generador de confeti
+        function lanzarConfeti() {
+            const colores = ['#00718A', '#28a745', '#C89F40', '#6fe7dd', '#ff9a9e'];
+            for (let i = 0; i < 80; i++) {
+                const c = document.createElement('div');
+                c.classList.add('confetti');
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+                c.style.width = (Math.random() * 8 + 5) + 'px';
+                c.style.height = (Math.random() * 8 + 5) + 'px';
+                c.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                c.style.animationDelay = (Math.random() * 2) + 's';
+                c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 5000);
+            }
+        }
+
+        window.onload = lanzarConfeti;
+    </script>
+
+</body>
+</html>

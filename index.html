@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policlínico La Vega S.A</title>
+    <link rel="icon" type="image/png" href="logo3.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f2f8f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: #00718A;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .logo { display: flex; align-items: center; }
+        nav .logo img { height: 50px; margin-right: 12px; }
+        nav .logo span { font-size: 20px; font-weight: bold; color: white; letter-spacing: 0.5px; }
+        
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 25px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 600; font-size: 0.95em; transition: 0.3s; }
+        nav ul li a:hover { color: #C89F40; }
+
+        /* --- HERO --- */
+        .hero {
+            background: linear-gradient(rgba(0, 71, 138, 0.5), rgba(0, 0, 0, 0.4)), url('image1.jpg') center/cover no-repeat;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.6);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 3.5em; margin: 0; margin-bottom: 15px; }
+        .hero p { font-size: 1.3em; max-width: 650px; font-weight: 300; }
+        .hero a {
+            background-color: #00718A;
+            color: white;
+            text-decoration: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            margin-top: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .hero a:hover { background-color: #005a6e; transform: scale(1.05); }
+
+        /* --- SECCIÓN QUIÉNES SOMOS --- */
+        #quienes-somos {
+            padding: 90px 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .contenedor-info {
+            max-width: 900px;
+            margin: auto;
+            line-height: 1.9;
+            font-size: 1.15em;
+            color: #444;
+        }
+
+        .contenedor-info h2 {
+            color: #00718A;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* --- SECCIÓN IDENTIDAD (MISIÓN, VISIÓN, VALORES) --- */
+        #identidad {
+            padding: 80px 20px;
+            background-color: #f8fdff;
+        }
+
+        .contenedor-identidad {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .card-mini {
+            background: white;
+            width: 100%;
+            padding: 30px 40px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            border-left: 8px solid #00718A;
+            transition: 0.3s ease;
+        }
+
+        .card-mini:hover { transform: translateX(10px); box-shadow: 0 10px 25px rgba(0,113,138,0.1); }
+
+        .icono-mini { font-size: 40px; color: #00718A; min-width: 60px; text-align: center; }
+
+        .texto-mini h3 { margin: 0 0 8px 0; color: #0f2f4f; font-size: 1.5em; }
+        .texto-mini p { margin: 0; color: #555; font-size: 1em; line-height: 1.6; }
+
+        .lista-valores {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .lista-valores li {
+            background: #e1f1f4;
+            color: #00718A;
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        /* --- SECCIÓN SERVICIOS --- */
+        #servicios {
+            padding: 90px 20px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        #servicios h2 { font-size: 2.8em; color: #0f2f4f; margin-bottom: 50px; }
+        
+        .grid-servicios {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card-nueva {
+            padding: 50px 30px;
+            background: #f8fdff;
+            border-radius: 25px;
+            border: 1px solid #e0eff2;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-nueva:hover {
+            transform: translateY(-12px);
+            background: #fff;
+            box-shadow: 0 20px 40px rgba(0,113,138,0.12);
+            border-color: #00718A;
+        }
+
+        .icono-pro { font-size: 50px; color: #00718A; margin-bottom: 25px; }
+        .card-nueva h3 { color: #0f2f4f; margin-bottom: 15px; font-size: 1.4em; }
+        .card-nueva p { color: #666; line-height: 1.6; font-size: 0.95em; margin: 0; }
+
+        
+        /* --- CONTACTO --- */
+        #contacto {
+            padding: 80px 20px;
+            background-color: #00718A;
+            color: white;
+            text-align: center;
+        }
+
+        #contacto h2 { font-size: 2.3em; margin-bottom: 40px; }
+
+        .grid-contacto {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .item-contacto i { font-size: 28px; margin-bottom: 15px; color: #C89F40; }
+        .item-contacto p { font-size: 1.05em; opacity: 0.9; }
+
+        /* --- FOOTER --- */
+       /* --- FOOTER UNIFICADO --- */
+        footer {
+            background-color: #002d37;
+            color: white;
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-item i {
+            font-size: 24px;
+            color: #C89F40;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .footer-item p {
+            font-size: 0.95em;
+            line-height: 1.6;
+            opacity: 0.85;
+            margin: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            font-size: 0.85em;
+            opacity: 0.6;
+        }
+
+        /* Ajuste para móviles */
+        @media (max-width: 768px) {
+            .footer-container { grid-template-columns: 1fr; gap: 30px; }
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            nav { padding: 10px 20px; flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 2.5em; }
+            .card-mini { flex-direction: column; text-align: center; padding: 25px; }
+            .lista-valores { justify-content: center; flex-wrap: wrap; }
+            .grid-contacto { grid-template-columns: 1fr; gap: 40px; }
+            .grid-servicios { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="logo3.png" alt="Logo Clínica">
+            <span>Policlínico La Vega S.A</span>
+        </div>
+        <ul>
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#quienes-somos">Nosotros</a></li>
+            <li><a href="#identidad">Misión</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="formulario.html" style="color: #C89F40;">Citas</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero" class="hero">
+        <h1>Tu Salud es Nuestra Prioridad</h1>
+        <p>Brindando atención médica integral, moderna y con el calor humano que caracteriza a La Vega.</p>
+        <a href="formulario.html">Agendar Cita Médica</a>
+    </section>
+
+    <section id="quienes-somos">
+        <div class="contenedor-info">
+            <h2>Quiénes Somos</h2>
+            <p><strong>Policlínico La Vega S.A.</strong> es un centro médico de vanguardia ubicado en el corazón de La Vega, República Dominicana. Comprometidos con la excelencia desde nuestra fundación, ofrecemos un ecosistema de salud completo que incluye emergencias 24/7, hospitalización y diagnósticos avanzados.</p>
+        </div>
+    </section>
+
+    <section id="identidad">
+        <div class="contenedor-identidad">
+            
+            <div class="card-mini">
+                <div class="icono-mini"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="texto-mini">
+                    <h3>Misión</h3>
+                    <p>Brindar servicios de salud integrales con los más altos estándares de calidad y calidez, garantizando una atención oportuna, segura y humana para todos nuestros pacientes y sus familias.</p>
+                </div>
+            </div>
+
+            <div class="card-mini">
+                <div class="icono-mini"><i class="fa-solid fa-eye"></i></div>
+                <div class="texto-mini">
+                    <h3>Visión</h3>
+                    <p>Ser reconocidos como la institución líder en prestación de servicios médicos de la región, destacados por la innovación tecnológica y la excelencia asistencial.</p>
+                </div>
+            </div>
+
+            <div class="card-mini">
+                <div class="icono-mini"><i class="fa-solid fa-heart"></i></div>
+                <div class="texto-mini">
+                    <h3>Nuestros Valores</h3>
+                    <ul class="lista-valores">
+                        <li><i class="fa-solid fa-check-circle"></i> Ética</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Compromiso</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Excelencia</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Empatía</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="servicios">
+        <h2>Servicios Especializados</h2>
+        <div class="grid-servicios">
+            <div class="card-nueva">
+                <i class="fa-solid fa-stethoscope icono-pro"></i>
+                <h3>Medicina General</h3>
+                <p>Atención primaria completa, prevención y seguimiento personalizado para toda la familia.</p>
+            </div>
+            
+            <div class="card-nueva">
+                <i class="fa-solid fa-baby icono-pro"></i>
+                <h3>Pediatría</h3>
+                <p>Cuidado integral en cada etapa de la infancia con especialistas dedicados y empáticos.</p>
+            </div>
+            
+            <div class="card-nueva">
+                <i class="fa-solid fa-x-ray icono-pro"></i>
+                <h3>Rayos X</h3>
+                <p>Diagnóstico por imagen con tecnología digital de alta precisión y resultados rápidos.</p>
+            </div>
+            
+            <div class="card-nueva">
+                <i class="fa-solid fa-heart-pulse icono-pro"></i>
+                <h3>Cardiología</h3>
+                <p>Evaluación avanzada del sistema cardiovascular para prevenir y tratar afecciones del corazón.</p>
+            </div>
+            
+            <div class="card-nueva">
+                <i class="fa-solid fa-microscope icono-pro"></i>
+                <h3>Laboratorio Clínico</h3>
+                <p>Análisis clínicos con riguroso control de calidad para diagnósticos certeros y seguros.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <p>Av. García Godoy #60, Centro Ciudad<br>La Vega, Rep. Dom.</p>
+            </div>
+            <div class="footer-item">
+                <i class="fa-solid fa-phone"></i>
+                <p>+1 (809) 573-9555<br>Atención Médica 24 Horas</p>
+            </div>
+            <div class="footer-item">
+                <i class="fa-solid fa-envelope"></i>
+                <p>policlinicolavega1@hotmail.com.<br>citas@policlinicolavega.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; Policlínico La Vega S.A. | Innovación y Calidad en Salud para tu Familia.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
